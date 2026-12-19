@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AgentTrust Desk — Browser-native Open Agentic Web MVP Profile 0.3 conformance auditor, SHA-256 manifest tamper detector, and peer capability directory.">
+    <title>AgentTrust Desk · Open Agentic Web Auditor &amp; Directory</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#">
+          <span class="brand-dot" aria-hidden="true"></span>
+          AgentTrust <span>Desk</span>
+        </a>
+        <nav aria-label="Primary navigation" class="nav-links">
+          <a href="#auditor">Live Auditor</a>
+          <a href="#directory">Directory</a>
+          <a href="#watchlist">Watchlist &amp; Receipts</a>
+          <a href="#assistant">Agent Assistant</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-badge">Open Agentic Web · MVP Profile 0.3 · 100% Browser-Executed</div>
+        <h1 id="hero-title">Verify any agentic website before your agent trusts it.</h1>
+        <p class="hero-sub">
+          Inspect public <code>agent-manifest.json</code> and <code>.network.json</code> files directly in your browser over CORS,
+          pin SHA-256 fingerprints to detect silent manifest tampering, discover peer-callable sites, and chat with our 3-agent
+          Open Agentic Web network using your own LLM key.
+        </p>
+        <div class="hero-pills">
+          <span>Zero Server Proxy</span>
+          <span>BYOK (Otari / OpenRouter / OpenAI)</span>
+          <span>SHA-256 Tamper Receipts</span>
+          <span>Reusable OSS CLI &amp; ESM Library</span>
+        </div>
+      </section>
+
+      <section id="auditor" class="section-block" aria-labelledby="auditor-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="auditor-heading">Live Browser Spec Auditor</h2>
+            <p class="section-sub">Fetches and validates public Open Agentic Web artifacts directly from your browser.</p>
+          </div>
+          <button type="button" id="btn-audit-self" class="btn-secondary">Audit This Site</button>
+        </div>
+
+        <form id="audit-form" class="audit-form">
+          <label class="sr-only" for="audit-url-input">Open Agentic Web Site URL</label>
+          <input
+            id="audit-url-input"
+            type="url"
+            placeholder="https://example-agentic-site.org/"
+            autocomplete="url"
+            required
+          >
+          <button type="submit" id="audit-submit-btn" class="btn-primary">Run Live Audit</button>
+        </form>
+        <p id="audit-status" class="status-banner" role="status">Ready to audit any public Open Agentic Web URL.</p>
+        <div id="audit-results"></div>
+      </section>
+
+      <div class="two-col">
+        <section id="directory" class="section-block" aria-labelledby="directory-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="directory-heading">Open Agentic Web Directory</h2>
+              <p class="section-sub">Curated public sites from <code>cognizant-ai-labs/agentic-web</code>. Click Audit Live on any entry.</p>
+            </div>
+          </div>
+
+          <div class="dir-controls">
+            <label class="sr-only" for="dir-search">Search directory</label>
+            <input id="dir-search" type="search" placeholder="Search by name, capability, or tag…">
+            <div class="tag-filters" role="group" aria-label="Filter by tag">
+              <button type="button" class="tag-filter-btn active" data-tag="all">All</button>
+              <button type="button" class="tag-filter-btn" data-tag="trust">Trust</button>
+              <button type="button" class="tag-filter-btn" data-tag="auditing">Auditing</button>
+              <button type="button" class="tag-filter-btn" data-tag="marketplace">Marketplace</button>
+              <button type="button" class="tag-filter-btn" data-tag="accessibility">Accessibility</button>
+            </div>
+          </div>
+          <div id="directory-list" class="dir-grid"></div>
+        </section>
+
+        <section id="watchlist" class="section-block" aria-labelledby="watchlist-heading">
+          <h2 id="watchlist-heading">Trust Watchlist &amp; Receipts</h2>
+          <p class="section-sub">Pinned SHA-256 hashes stay locally in your browser to detect manifest drift.</p>
+
+          <div class="panel-box">
+            <div class="panel-title">Pinned Watchlist (<span id="watchlist-count">0</span>)</div>
+            <div id="watchlist-items" class="stack-list"></div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-title">Issued Verification Receipts (<span id="receipts-count">0</span>)</div>
+            <div id="receipts-items" class="stack-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <section id="assistant" class="section-block assistant-section" aria-labelledby="assistant-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="assistant-heading">Ask AgentTrust Desk (3-Agent Open Agentic Web Network)</h2>
+            <p class="section-sub">
+              Powered by the official Open Agentic Web browser runtime (<code>trust_desk_coordinator</code> →
+              <code>spec_auditor_agent</code> &amp; <code>directory_matcher_agent</code>).
+              Your messages and page data go only to the LLM provider you configure below.
+            </p>
+          </div>
+        </div>
+        <p id="assistant-status" class="status-banner" role="status">Connecting Open Agentic Web runtime…</p>
+        <div id="agent-app" class="agent-app-shell">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings (BYOK)</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>AgentTrust Desk · Open Agentic Web MVP Profile 0.3</span>
+        <span>
+          <a href="./agent-manifest.json">agent-manifest.json</a> ·
+          <a href="./agenttrust_desk.network.json">agenttrust_desk.network.json</a> ·
+          <a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>

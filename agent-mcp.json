@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "agenttrust_desk",
+  "front_man": "trust_desk_coordinator",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle executed in the browser."
+}

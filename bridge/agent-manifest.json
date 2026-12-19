@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "agenttrust_desk"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

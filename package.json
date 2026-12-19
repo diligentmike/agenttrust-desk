@@ -1,0 +1,17 @@
+{
+  "name": "agenttrust-desk",
+  "version": "1.0.0",
+  "description": "Open Agentic Web Directory, Live MVP Profile 0.3 Spec Auditor, and Multi-Agent Trust Verifier.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "oaw-audit": "./bin/oaw-audit.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "audit:cli": "node bin/oaw-audit.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

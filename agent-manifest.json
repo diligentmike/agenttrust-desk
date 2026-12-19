@@ -1,0 +1,84 @@
+{
+  "brand": "AgentTrust Desk",
+  "networks": [
+    {
+      "name": "agenttrust_desk",
+      "front_man": "trust_desk_coordinator",
+      "hocon": "./agenttrust_desk.network.json",
+      "description": "Browser-native Open Agentic Web MVP Profile 0.3 conformance auditor, SHA-256 tamper detector, and peer capability directory.",
+      "tags": [
+        "agentified-website",
+        "trust",
+        "auditor",
+        "directory",
+        "developer-tools"
+      ],
+      "sample_queries": [
+        "Audit this site right now and show its conformance score and SHA-256 hashes.",
+        "Search the directory for peer-callable sites focused on trust or auditing.",
+        "Audit https://guildstreet.site/ and explain any warnings or remediation steps.",
+        "Pin the latest audited site to my Trust Watchlist.",
+        "Issue a SHA-256 Verification Receipt for the latest audited site."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Does not automatically call external peer agents. Live browser spec audits run only on URLs explicitly requested by the visitor via CORS."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agenttrust_desk",
+    "front_man": "trust_desk_coordinator",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle executed in the browser."
+  },
+  "theme": {
+    "primary": "#10b981"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agenttrust_desk",
+        "front_man": "trust_desk_coordinator",
+        "aliases": [
+          "agenttrust_desk",
+          "trust_desk_coordinator"
+        ],
+        "url": "agenttrust_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "audit_agentic_site",
+      "search_directory",
+      "save_to_watchlist",
+      "issue_verification_receipt"
+    ]
+  }
+}

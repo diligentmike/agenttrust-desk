@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.DS_Store
+*.log
+.env
+.env.*
+demo.mp4
+SUBMISSION_READY.md
+.vercel
